@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets Personnels - Alessandro BRIERE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #1A1F3A;
+            --rich-burgundy: #8B2635;
+            --gold-accent: #D4AF37;
+            --cream: #F5F1E8;
+            --dark-gray: #2E2E2E;
+            --soft-gray: #B8B5AD;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 3rem 5rem;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-tag {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-intro p {
+            font-size: 1.1rem;
+            color: var(--soft-gray);
+        }
+
+        /* Projects Grid */
+        .projects-container {
+            display: grid;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--white);
+            padding: 3rem;
+            border: 2px solid var(--cream);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-item:hover {
+            border-color: var(--gold-accent);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--rich-burgundy);
+            transition: height 0.4s ease;
+        }
+
+        .project-item:hover::before {
+            height: 100%;
+        }
+
+        .project-item:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .project-item:nth-child(even) .project-image {
+            order: 2;
+        }
+
+        .project-item:nth-child(even) .project-content {
+            order: 1;
+        }
+
+        .project-image {
+            position: relative;
+            background: var(--cream);
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-item:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+        }
+
+        .project-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gold-accent);
+            color: var(--deep-navy);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .project-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .project-description {
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-details {
+            margin-top: 1.5rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--rich-burgundy);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section h4::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-section li {
+            padding-left: 2rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .detail-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--cream);
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1rem;
+            background: var(--deep-navy);
+            color: var(--cream);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--rich-burgundy);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--white);
+            border: 2px dashed var(--soft-gray);
+            margin-top: 3rem;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: var(--soft-gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: var(--cream);
+            padding: 3rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-text {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .project-item,
+            .project-item:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item:nth-child(even) .project-image,
+            .project-item:nth-child(even) .project-content {
+                order: initial;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-header {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 3rem 1.5rem;
+            }
+
+            .project-item {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="signature">AB</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="projets-perso.html">Projets Perso</a></li>
+                <li><a href="experience.html">Expérience</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-content">
+            <span class="page-tag">Passion & Innovation</span>
+            <h1>Projets Personnels</h1>
+            <p class="page-subtitle">
+                Mes réalisations personnelles qui illustrent ma passion pour l'électronique et l'innovation
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-intro">
+            <h2>Mes Projets Personnels</h2>
+            <p>
+                En dehors de mes études et de mon alternance, je consacre du temps à développer 
+                des projets personnels qui me permettent d'explorer de nouvelles technologies 
+                et d'approfondir mes compétences techniques.
+            </p>
+        </div>
+
+        <div class="projects-container">
+            <!-- Projet Personnel: Éducateur Sportif Taekwondo -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/alessandro-briere.jpg" alt="Éducateur Sportif Taekwondo" style="object-position: center 15%;">
+                </div>
+                <div class="project-content">
+                    <span class="project-badge">Activité Personnelle</span>
+                    <h3>Éducateur Sportif en Taekwondo</h3>
+                    <p class="project-description">
+                        Ancien athlète de haut niveau en Taekwondo, je mets aujourd'hui mon expérience 
+                        au service de la formation de jeunes pratiquants. En tant qu'éducateur sportif, 
+                        je transmets non seulement les techniques martiales, mais aussi les valeurs de 
+                        discipline, de respect et de dépassement de soi qui ont marqué mon parcours sportif.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Missions & Responsabilités</h4>
+                            <ul>
+                                <li>Encadrement et formation de jeunes pratiquants de Taekwondo</li>
+                                <li>Préparation physique et technique des élèves pour les compétitions</li>
+                                <li>Transmission des valeurs éducatives des arts martiaux</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Parcours & Réalisations</h4>
+                            <ul>
+                                <li>Ancien athlète de haut niveau : Expérience en compétitions nationales et internationales (médailles au champioonat d'Europe)</li>
+                                <li>Formation continue : Perfectionnement des techniques d'enseignement</li>
+                                <li>Gestion de groupe : Animation de cours pour différents niveaux et âges</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences développées</h4>
+                            <ul>
+                                <li>Pédagogie : Adaptation de l'enseignement selon les profils et niveaux</li>
+                                <li>Leadership : Gestion de groupe et motivation des élèves</li>
+                                <li>Communication : Transmission claire des techniques et consignes</li>
+                                <li>Organisation : Planification des entraînements et événements</li>
+                                <li>Rigueur : Discipline et exigence dans la pratique sportive</li>
+                                <li>Gestion du stress : Préparation mentale des compétiteurs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Taekwondo</span>
+                        <span class="tech-badge">Éducation Sportive</span>
+                        <span class="tech-badge">Haut Niveau</span>
+                        <span class="tech-badge">Pédagogie</span>
+                    </div>
+                </div>
+            </article>
+
+           
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-signature">Alessandro Briere</div>
+        <p class="footer-text">
+            © 2025 Alessandro BRIERE - Étudiant BUT GEII - IUT de Vélizy<br>
+            Alternant chez Edvance | Portfolio réalisé dans le cadre du semestre 3
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets - Alessandro BRIERE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #1A1F3A;
+            --rich-burgundy: #8B2635;
+            --gold-accent: #D4AF37;
+            --cream: #F5F1E8;
+            --dark-gray: #2E2E2E;
+            --soft-gray: #B8B5AD;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 3rem 5rem;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-tag {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-intro p {
+            font-size: 1.1rem;
+            color: var(--soft-gray);
+        }
+
+        /* Projects Grid */
+        .projects-container {
+            display: grid;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--white);
+            padding: 3rem;
+            border: 2px solid var(--cream);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-item:hover {
+            border-color: var(--gold-accent);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--rich-burgundy);
+            transition: height 0.4s ease;
+        }
+
+        .project-item:hover::before {
+            height: 100%;
+        }
+
+        .project-item:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .project-item:nth-child(even) .project-image {
+            order: 2;
+        }
+
+        .project-item:nth-child(even) .project-content {
+            order: 1;
+        }
+
+        .project-image {
+            position: relative;
+            background: var(--cream);
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-item:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+        }
+
+        .project-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            padding: 0.5rem 1rem;
+            background: var(--cream);
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-left: 3px solid var(--gold-accent);
+        }
+
+        .project-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .project-description {
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-details {
+            margin-top: 1.5rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--rich-burgundy);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section h4::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-section li {
+            padding-left: 2rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .detail-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--cream);
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1rem;
+            background: var(--deep-navy);
+            color: var(--cream);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--rich-burgundy);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: var(--cream);
+            padding: 3rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-text {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .project-item,
+            .project-item:nth-child(even) {
+                grid-template-columns: 1fr;
+            }
+
+            .project-item:nth-child(even) .project-image,
+            .project-item:nth-child(even) .project-content {
+                order: initial;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-header {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 3rem 1.5rem;
+            }
+
+            .project-item {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="signature">AB</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="projets-perso.html">Projets Perso</a></li>
+                <li><a href="experience.html">Expérience</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-content">
+            <span class="page-tag">Portfolio</span>
+            <h1>Mes Projets</h1>
+            <p class="page-subtitle">
+                Découvrez mes réalisations académiques en génie électrique et informatique industrielle
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-intro">
+            <h2>Projets Académiques</h2>
+            <p>
+                Ensemble de projets réalisés durant mes années de BUT GEII, illustrant mes compétences 
+                techniques et ma capacité à travailler en équipe sur des systèmes complexes.
+            </p>
+        </div>
+
+        <div class="projects-container">
+            <!-- Projet 1: Robot Espace Race -->
+            <article class="project-item">
+                <div class="project-image">
+                    <!-- <img src="images/robot-espace-race.jpg" alt="Robot Espace Race"> -->
+                    <img src="images/robot-espace-race.png" alt="Robot Espace Race" style="object-position: center center;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 1 - Semestre 1</span>
+                        <span class="meta-tag">15 semaines (projet en autonomie)</span>
+                        <span class="meta-tag">Groupe de 5</span>
+                    </div>
+                    <h3>Robot Espace Race</h3>
+                    <p class="project-description">
+                        Conception et réalisation d'un robot autonome capable de sortir d'un environnement avec des obstacles 
+			dans le cadre d'une course contre d'autres équipes. Ce projet nous a 
+                        permis de mettre en pratique nos connaissances en programmation embarquée, en électronique,
+			en conception assistée par ordinateur et en gestion de projets.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Sortir de son environnement de manière autonome </li>
+                                <li>Détecter et contourner les obstacles de manière autonome</li>
+                                <li>Sortir plus rapidement que le robot de l'autre équipe</li>
+                                <li>Assurer la fiabilité et la robustesse du système électronique et mécanique</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li><strong>Résultat final :</strong> 3ème place au concours</li>
+				<li>Notre robot a su être capable d'éviter les obstacles tout en 
+				    allant assez vite pour sortir plus rapidement que la plupart des autres groupes </li>
+				<li>La batterie se déchargeait trop vite : nous avons dû la changer entre 2 étapes de la compétition</li>
+                                
+                            </ul>
+                        </div>
+			<div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Programmation en C sur carte Arduino</li>
+                                <li>Utilisation de capteurs ultrasons</li>
+                                <li>Gestion de projet en équipe </li>
+                                <li>Débogage matériel et logiciel en conditions réelles</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">C/C++</span>
+                        <span class="tech-badge">Capteurs IR</span>
+                        <span class="tech-badge">Moteurs DC</span>
+                        <span class="tech-badge">PID</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 2: Thermomètre -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/thermometre.jpg" alt="Thermomètre 7 Segments" style="object-position: center center;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 1 - Semestre 1 & 2</span>
+                        <span class="meta-tag">80 h</span>
+                        <span class="meta-tag">Groupe de 2</span>
+                    </div>
+                    <h3>Thermomètre à Affichage 7 Segments</h3>
+                    <p class="project-description">
+                        Développement d'un thermomètre d'intérieur avec affichage temps réel sur écran 7 segments. 
+                        Ce projet a nécessité une analyse fonctionnelle complète du système et la réalisation 
+                        d'un prototype fonctionnel validé par des tests rigoureux.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Plage de mesure : 0°C à +60°C</li>
+                                <li>Précision requise : ±1°C</li>
+                                <li>Affichage en temps réel sur 2 afficheurs 7 segments</li>
+                                <li>Alimentation : autonome sur pile 9V DC</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li>Notre thermomètre a su afficher correctement la température intérieur de plusieurs salles</li>
+				<li>Notre cablâge n'était pas propre, nous avons donc eu des difficultés à débugger des situations 
+				    pourtant simple : réalisation de tout le cablâge proprement</li>
+                            </ul>
+                        </div>
+                    </div>
+			<div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Analyse fonctionnelle d'un système électronique</li>
+                                <li>Interfaçage du capteur de température DS18B20</li>
+                                <li>Multiplexage d'afficheurs 7 segments</li>
+                                <li>Réalisation de schémas électroniques et PCB</li>
+                                <li>Tests de conformité et validation du cahier des charges</li>
+                                <li>Analyse de documentation technique complète</li>
+                            </ul>
+                        </div>
+<div class="tech-stack">
+                        <span class="tech-badge">capteur de température</span>
+                        <span class="tech-badge">Afficheur 7-segments</span>
+                        <span class="tech-badge">Multiplexage</span>
+                        <span class="tech-badge">Prototypage</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 3: SAÉ Moteur FPGA -->
+            <article class="project-item">
+                <div class="project-image">
+                    <div class="project-placeholder">SAÉ Moteur</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 1 - Semestre 2</span>
+                        <span class="meta-tag">15 semaines</span>
+                        <span class="meta-tag">Groupe de 2</span>
+                    </div>
+                    <h3>Contrôle de la vitesse d'un moteur pour optimiser la consommation énergétique</h3>
+                    <p class="project-description">
+                        Projet axé sur l'efficacité énergétique appliquée à la ventilation d'une pièce. 
+                        Commande de la vitesse de rotation d'un moteur (ventilateur) avec une carte FPGA 
+                        à partir d'informations de mesure simulées (taux de CO2). Ce projet intègre 
+                        électronique de puissance, programmation VHDL et automatisme.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>                          
+                                
+                                <li>Mesurer et afficher la vitesse de rotation du moteur (0-4095 tr/min) sur afficheurs 7 segments</li>
+                                <li>Adapter automatiquement la vitesse en fonction d'un capteur CO2 simulé (10 valeurs de consigne)</li>
+                    		<li>Réaliser l'isolation électrique entre carte FPGA (3,3V) et partie puissance (15V)</li>
+				<li>Concevoir un hacheur série pour commander la vitesse d'un moteur DC 24V</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li><strong>Résultats obtenus :</strong> Système fonctionnel avec régulation de vitesse et affichage temps réel</li>
+                                <li><strong>Difficulté 3 :</strong> Mesure précise de la vitesse à partir du signal sinusoïdal de la génératrice - Solution : redressement, comparateur à seuil ajustable</li>
+                                <li><strong>Amélioration :</strong> Comparaison énergétique mode fixe vs mode variable : économie d'énergie démontrée sur 24h</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>FPGA & VHDL : programmation de compteurs, machines à états, décodeurs BCD-7segments, génération PWM</li>
+                                <li>Électronique de puissance : conception hacheur, choix composants (MOSFET IRFZ44N, diode Schottky MBR1645)</li>
+                                            
+                                <li>Méthodologie : démarche de vérification systématique (alimentations, masses, signaux), diagnostic méthodique des pannes</li>
+                                <li>Efficacité énergétique : analyse comparative et mesures de consommation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">FPGA Basys2</span>
+                        <span class="tech-badge">VHDL</span>
+                        <span class="tech-badge">LTSpice</span>
+                        <span class="tech-badge">Hacheur DC/DC</span>
+                        <span class="tech-badge">Transistor MOS</span>
+                        <span class="tech-badge">Opto-coupleur</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 4: Robot Cachan -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/robot-cachan.jpg" alt="Robot Cachan" style="object-position: center center;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 1 - Semestre 2</span>
+                        <span class="meta-tag">5 semaines</span>
+                        <span class="meta-tag">Groupe de 3</span>
+                    </div>
+                    <h3>Concours National de Robotique de Cachan</h3>
+                    <p class="project-description">
+                        Participation au prestigieux concours national de robotique à Cachan.
+                        Conception et réalisation d'un robot autonome capable de suivre un parcours complexe, 
+                       et accomplir des missions chronométrées. Projet d'envergure mettant 
+                        en œuvre mécanique, électronique et informatique embarquée.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Concevoir un robot autonome suiveur de ligne avec capteurs ultrasons</li>
+                                <li>Implémenter un système de navigation robuste sur parcours avec virages serrés</li>
+                                <li>Réaliser les missions du concours en moins de 3 minutes</li>
+                                <li>Respecter les contraintes dimensionnelles (30x30cm au départ)</li>
+                                <li>Assurer la fiabilité et la répétabilité des performances</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li><strong>Résultat obtenu :</strong> Robot fonctionnel au début de la compétition</li>
+                                <li>Difficulté 1 : Calibration des capteurs de ligne selon l'éclairage - Solution : algorithme adaptatif avec calibrage à chaque début</li>
+                                <li>Difficulté 2 : Virages à haute vitesse sans perte de ligne - Solution : asservissement PID optimisé avec anticipation</li>
+                                <li>Difficulté 3 : La température élevé dans le gymnase a amener la température à la limite de la capacité du 
+capteur de luminosité qui ne parvenait plus à fonctionner</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Robotique mobile : Suivi de ligne</li>
+                                <li>Programmation embarquée :C sur microcontrôleur arduino, optimisation temps réel</li>
+                                <li>Électronique : interfaçage capteurs ulteasons, pilotage moteurs DC, gestion alimentation</li>
+                                <li>Mécanique :conception CAO, fabrication pièces, assemblage</li>
+                                <li>Gestion de projet : planning Gantt, répartition des tâches, coordination d'équipe</li>
+                                <li>Tests et validation : protocoles de test, amélioration itérative, préparation compétition</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">C</span>
+                        <span class="tech-badge">Capteurs ultrasons</span>
+                        <span class="tech-badge">Asservissement PID</span>
+                        <span class="tech-badge">CAO</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 5: SAÉ Optimisation énergétique -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/optimisation-energetique.jpg" alt="Optimisation Énergétique" style="object-position: center center;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 1 - Semestre 2</span>
+                        <span class="meta-tag">4 semaines (projet en autonomie)</span>
+                        <span class="meta-tag">Groupe de 5</span>
+                    </div>
+                    <h3>Optimisation Énergétique du Robot</h3>
+                    <p class="project-description">
+                        Reprise du robot autonome du semestre 1 avec pour objectif d'optimiser sa consommation 
+                        énergétique afin de maximiser son temps de fonctionnement dans un circuit fermé. 
+                        Ce projet combine électronique, programmation et analyse de performance énergétique.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Faire fonctionner le robot le plus longtemps possible sur un circuit défini</li>
+                                <li>Analyser et mesurer la consommation énergétique de chaque composant</li>
+                                <li>Optimiser l'algorithme de suivi de ligne pour réduire les corrections</li>
+                                <li>Améliorer le rendement du système moteur et capteurs</li>
+                                <li>Mesurer l'autonomie avant et après optimisations</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li><strong>Résultat obtenu :</strong> Augmentation de 300% du temps de fonctionnement par rapport à la version initiale</li>
+                                <li>Difficulté 1 : Mesure précise de la consommation en temps réel - Solution : utilisation d'un module INA219</li>
+                                <li>Difficulté 2 : Équilibre entre vitesse et consommation - Solution : mise en veille de la arduino entre chaque avancement </li>
+                                <li>Difficulté 3 : Optimisation du code sans perdre en réactivité - Solution : élimination des delays inutiles</li>
+                                <li>Amélioration : Implémentation d'un mode "sleep" pour les capteurs non utilisés sur chaque section</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Analyse énergétique : mesure et optimisation de la consommation électrique</li>
+                                <li>Programmation optimisée : réduction de la charge CPU, gestion intelligente du PWM</li>
+                                <li>Électronique : compréhension des datasheet pour optimiser l'usage des composants</li>
+                                <li>Tests itératifs : méthodologie d'amélioration continue avec mesures comparatives</li>
+                                <li>Analyse comparative : benchmark avant/après avec documentation des gains</li>
+                                <li>Travail d'équipe : répartition des tâches d'optimisation (hard/soft/tests)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Arduino</span>
+                        <span class="tech-badge">C</span>
+                        <span class="tech-badge">INA219</span>
+                        <span class="tech-badge">Optimisation</span>
+                        <span class="tech-badge">Analyse énergétique</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 6: SAÉ Bras Robot -->
+            <article class="project-item">
+                <div class="project-image">
+                    <div class="project-placeholder">Bras Robot</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 2 - Semestre 3</span>
+                        <span class="meta-tag">20h</span>
+                        <span class="meta-tag">Seul</span>
+                    </div>
+                    <h3>Programmation et Contrôle d'un Bras Robotique</h3>
+                    <p class="project-description">
+                        Conception et programmation d'un système de commande pour bras robotique à 5 ou 6 axes. 
+                        Projet intégrant cinématique, asservissement et électronique 
+                        de puissance pour la commande de servomoteurs.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Commander précisément 5 à 6 servomoteurs pour mouvements coordonnés</li>
+                                
+                               
+                                <li>Réaliser des trajectoires fluides et reproductibles</li>
+                                <li>Mettre en place des sécurités logicielles (limites angulaires, détection collision)</li>
+                                <li>Programmer des séquences automatisées (pick and place)</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li><strong>Résultat obtenu :</strong> Bras opérationnel avec précision de ±1cm sur l'effecteur final</li>
+                                
+                                <li>Difficulté 1 : Synchronisation des mouvements multi-axes - Solution : interpolation linéaire avec timing précis</li>
+                               
+                                
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Robotique : cinématique directe et inverse</li>
+                                <li>Programmation : flowchart pour le contrôle temps réel</li>
+                                <li>Électronique : alimentation de puissance</li>
+                                
+                                <li>Asservissement : régulation PID, gestion des trajectoires</li>
+                               
+                               
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Arduino/Raspberry Pi</span>
+                        <span class="tech-badge">Servomoteurs</span>
+                        <span class="tech-badge">Cinématique</span>
+                        <span class="tech-badge">GUI</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 7: SAÉ IHM Automatisme -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/ihm-schneider.jpg" alt="IHM Automatisme" style="object-position: center center;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 2 - Semestre 3</span>
+                        <span class="meta-tag">10 h</span>
+                        <span class="meta-tag">Seul</span>
+                    </div>
+                    <h3>Développement d'Interface Homme-Machine pour Système Automatisé</h3>
+                    <p class="project-description">
+                        Conception et développement d'une IHM (Interface Homme-Machine) professionnelle pour 
+                        superviser et contrôler un système automatisé industriel. Intégration d'automates 
+                        programmables, communication Modbus et visualisation SCADA.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Développer une interface graphique ergonomique et professionnelle</li>
+                                <li>Établir la communication entre IHM et automate /li>
+                                <li>Afficher en temps réel l'état du système (capteurs, actionneurs, alarmes)</li>
+                                <li>Implémenter un système de gestion des alarmes avec historique</li>
+                                <li>Créer des synoptiques animés représentant le processus industriel</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li>SAE EN COURS</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                <li>Automatisme industriel :automates programmables</li>
+                                <li>Communication industrielle : protocole Modbus</li>
+                                <li>Développement logiciel : programmation d'IHM</li>
+
+                                <li>Gestion des alarmes : priorisation, acquittement, historisation</li>
+                                <li>Tests et validation :scénarios de test, procédures de validation</li>
+                                <li>Documentation : manuel utilisateur, guide de maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+
+                        <span class="tech-badge">Modbus</span>
+                        <span class="tech-badge">Automate</span>
+
+                        <span class="tech-badge">IHM</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet 8: SAÉ Capteur Luminosité IoT -->
+            <article class="project-item">
+                <div class="project-image">
+                    <img src="images/luminosite-monitoring.png" alt="IoT Luminosité" style="object-position: center top;">
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="meta-tag">BUT 2 - Semestre 3</span>
+                        <span class="meta-tag">20 h</span>
+                        <span class="meta-tag">Binôme</span>
+                    </div>
+                    <h3>Monitoring de Luminosité</h3>
+                    <p class="project-description">
+                        Développement d'un système  pour mesurer et afficher la luminosité d'une pièce 
+                        via un site web. Utilisation d'un Raspberry Pi, capteur de luminosité, stockage de données 
+                        en CSV et interface web dynamique en HTML/PHP.
+                    </p>
+
+                    <div class="project-details">
+                        <div class="detail-section">
+                            <h4>Cahier des charges et objectifs</h4>
+                            <ul>
+                                <li>Interfacer un capteur de luminosité avec Raspberry Pi</li>
+                                <li>Acquérir et stocker les données de luminosité dans un fichier CSV</li>
+                                <li>Développer un serveur web sur Raspberry Pi (Apache/Nginx + PHP)</li>
+                                <li>Créer une interface web affichant la luminosité en temps réel</li>
+                                <li>Générer des graphiques historiques des mesures</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Résultats & Difficultés</h4>
+                            <ul>
+                                <li>SARE EN COURS</li>
+                            </ul>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Compétences techniques et transverses</h4>
+                            <ul>
+                                
+                                <li>Raspberry Pi :configuration système</li>
+                                <li>Python : acquisition de données, traitement, écriture CSV</li>
+                                <li>Web : HTML, PHP</li>
+                                <li>Base de données : gestion de fichiers CSV</li>
+                                <li>Serveur web : installation et configuration Apache</li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-badge">Raspberry Pi</span>
+                        <span class="tech-badge">Python</span>
+ 
+                        <span class="tech-badge">HTML/PHP</span>
+                        <span class="tech-badge">CSV</span>
+
+                    </div>
+                </div>
+            </article>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-signature">Alessandro Briere</div>
+        <p class="footer-text">
+            © 2025 Alessandro BRIERE - Étudiant BUT GEII - IUT de Vélizy<br>
+            Alternant chez Edvance | Portfolio réalisé dans le cadre du semestre 3
+        </p>
+    </footer>
+</body>
+</html>

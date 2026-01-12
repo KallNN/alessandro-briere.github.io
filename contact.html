@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Alessandro BRIERE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #1A1F3A;
+            --rich-burgundy: #8B2635;
+            --gold-accent: #D4AF37;
+            --cream: #F5F1E8;
+            --dark-gray: #2E2E2E;
+            --soft-gray: #B8B5AD;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 3rem 5rem;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-tag {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .intro-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            color: var(--soft-gray);
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 3rem;
+            text-align: center;
+            border: 2px solid var(--cream);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-accent) 0%, var(--rich-burgundy) 100%);
+            transition: left 0.4s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold-accent);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card:hover::before {
+            left: 0;
+        }
+
+        .contact-icon-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover .contact-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .contact-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid var(--gold-accent);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .contact-card:hover .contact-icon-wrapper::before {
+            opacity: 1;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-card p {
+            color: var(--soft-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background: var(--deep-navy);
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .contact-link:hover {
+            background: var(--rich-burgundy);
+            transform: translateY(-2px);
+        }
+
+        /* Large Contact Section */
+        .large-contact {
+            background: var(--deep-navy);
+            padding: 5rem 3rem;
+            margin-top: 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .large-contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -25%;
+            width: 70%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 30px); }
+        }
+
+        .large-contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .large-contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .large-contact p {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .primary-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 3rem;
+            background: var(--gold-accent);
+            color: var(--deep-navy);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+        }
+
+        .primary-email:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: var(--cream);
+            padding: 3rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-text {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            .main-content {
+                padding: 3rem 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .large-contact h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="signature">AB</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="projets-perso.html">Projets Perso</a></li>
+                <li><a href="experience.html">Expérience</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-content">
+            <span class="page-tag">Restons en contact</span>
+            <h1>Contact</h1>
+            <p class="page-subtitle">
+                N'hésitez pas à me contacter pour toute opportunité ou question
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="intro-section">
+            <h2>Contactez-moi</h2>
+            <p>
+                Actuellement en alternance chez Edvance dans le secteur du nucléaire civil, 
+                je suis toujours ouvert pour échanger sur les technologies et l'innovation dans les domaines 
+                de l'électronique, l'automatisme et les systèmes embarqués.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Email -->
+            <div class="contact-card">
+                <div class="contact-icon-wrapper">
+                    <div class="contact-icon">📧</div>
+                </div>
+                <h3>Email</h3>
+                <p>Pour toute demande professionnelle ou académique</p>
+                <a href="mailto:alessandro.briere@gmail.com" class="contact-link">
+                    alessandro.briere@gmail.com
+                </a>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="contact-card">
+                <div class="contact-icon-wrapper">
+                    <div class="contact-icon">💼</div>
+                </div>
+                <h3>LinkedIn</h3>
+                <p>Réseau professionnel et parcours académique</p>
+                <a href="https://www.linkedin.com/in/alessandro-briere" class="contact-link" target="_blank">
+                    Voir mon profil LinkedIn →
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Large Contact CTA -->
+    <section class="large-contact">
+        <div class="large-contact-content">
+            <h2>Travaillons ensemble</h2>
+            <p>
+                Vous avez un projet intéressant ? Une opportunité de stage ? 
+                Ou simplement envie d'échanger sur les technologies embarquées ?
+            </p>
+            <a href="mailto:alessandro.briere@gmail.com" class="primary-email">
+                ✉️ Envoyer un email
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-signature">Alessandro Briere</div>
+        <p class="footer-text">
+            © 2025 Alessandro BRIERE - Étudiant BUT GEII - IUT de Vélizy<br>
+            Alternant chez Edvance | Portfolio réalisé dans le cadre du semestre 3
+        </p>
+    </footer>
+</body>
+</html>

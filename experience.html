@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expérience Professionnelle - Alessandro BRIERE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #1A1F3A;
+            --rich-burgundy: #8B2635;
+            --gold-accent: #D4AF37;
+            --cream: #F5F1E8;
+            --dark-gray: #2E2E2E;
+            --soft-gray: #B8B5AD;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 3rem 5rem;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, var(--rich-burgundy) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-tag {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-intro p {
+            font-size: 1.1rem;
+            color: var(--soft-gray);
+        }
+
+        /* Experience Card */
+        .experience-card {
+            background: var(--white);
+            padding: 4rem;
+            border: 3px solid var(--gold-accent);
+            margin-bottom: 3rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid var(--deep-navy);
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+
+        .experience-card:hover::before {
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .company-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .company-role {
+            font-size: 1.3rem;
+            color: var(--rich-burgundy);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-sector {
+            color: var(--soft-gray);
+            font-size: 1rem;
+        }
+
+        .experience-period {
+            text-align: right;
+        }
+
+        .period-badge {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--deep-navy);
+            color: var(--gold-accent);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+
+        .period-details {
+            margin-top: 0.5rem;
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+        }
+
+        .experience-description {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--dark-gray);
+            margin-bottom: 2.5rem;
+        }
+
+        .experience-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .experience-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--rich-burgundy);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .experience-section h3::before {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: var(--gold-accent);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .experience-item {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-left: 4px solid var(--gold-accent);
+        }
+
+        .experience-item h4 {
+            font-size: 1.1rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-item li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            color: var(--dark-gray);
+        }
+
+        .experience-item li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-top: 3px solid var(--gold-accent);
+        }
+
+        .skill-category h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 0.8rem;
+            background: var(--deep-navy);
+            color: var(--cream);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: var(--cream);
+            padding: 3rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-text {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 241, 232, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .company-header {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .experience-period {
+                text-align: left;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .experience-card {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-header {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                padding: 3rem 1.5rem;
+            }
+
+            .experience-card {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="signature">AB</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="projets-perso.html">Projets Perso</a></li>
+                <li><a href="experience.html">Expérience</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-content">
+            <span class="page-tag">Parcours Professionnel</span>
+            <h1>Expérience</h1>
+            <p class="page-subtitle">
+                Mon parcours dans le secteur de l'énergie nucléaire civile
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="section-intro">
+            <h2>Alternance</h2>
+            <p>
+                Mon expérience professionnelle au sein d'Edvance me permet de mettre en pratique 
+                mes connaissances académiques dans un environnement industriel de haute technologie, 
+                tout en développant des compétences essentielles pour mon futur métier d'ingénieur.
+            </p>
+        </div>
+
+        <!-- Edvance Experience -->
+        <article class="experience-card">
+            <div class="company-header">
+                <div class="company-info">
+                    <h2>Edvance</h2>
+                    <div class="company-role">Alternant en Génie Électrique et Informatique Industrielle</div>
+                    <div class="company-sector">
+                        Conception et fabrication de réacteurs nucléaires civils • Énergie nucléaire
+                    </div>
+                </div>
+                <div class="experience-period">
+                    <div class="period-badge">2025 - 2027</div>
+                    <div class="period-details">En cours • Alternance BUT 2</div>
+                </div>
+            </div>
+
+            <div class="experience-description">
+                <p>
+                    Au sein d'Edvance, leader mondial dans la conception et la fabrication de réacteurs nucléaires 
+                    pour la production d'énergie civile, je participe à des projets stratégiques dans le domaine 
+                    de l'instrumentation et du contrôle-commande. Cette expérience me permet de découvrir 
+                    les exigences de rigueur et de sécurité propres au secteur nucléaire.
+                </p>
+            </div>
+
+            <div class="experience-section">
+                <h3>Missions principales</h3>
+                <div class="experience-grid">
+                    <div class="experience-item">
+                        <h4>Instrumentation & Contrôle</h4>
+                        <ul>
+                            <li>[Participation aux études d'instrumentation]</li>
+                            <li>[Tests et validation de systèmes de mesure]</li>
+                            <li>[Analyse de données d'exploitation]</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Automatisme & Supervision</h4>
+                        <ul>
+                            <li>[Développement de programmes automates]</li>
+                            <li>[Programmation d'interfaces de supervision]</li>
+                            <li>[Documentation technique]</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Qualité & Sécurité</h4>
+                        <ul>
+                            <li>[Respect des normes nucléaires]</li>
+                            <li>[Contrôles qualité rigoureux]</li>
+                            <li>[Traçabilité documentaire]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-section">
+                <h3>Compétences techniques développées</h3>
+                <div class="skills-grid">
+                    
+                    <div class="skill-category">
+                        <h4>Automatisme & Programmation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Automates programmables</span>
+                            <span class="skill-tag">Langages propres au nucléaires</span>
+                            <span class="skill-tag">Réseaux industriels</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Normes & Méthodologie</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Normes nucléaires</span>
+                            <span class="skill-tag">Sûreté de fonctionnement</span>
+                            <span class="skill-tag">Qualité industrielle</span>
+                            <span class="skill-tag">Documentation technique</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Outils & Logiciels</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Excel</span>
+                            <span class="skill-tag">macros</span>
+                            <span class="skill-tag">programme en VBA</span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-section">
+                <h3>Soft Skills & Apports professionnels</h3>
+                <div class="experience-grid">
+                    <div class="experience-item">
+                        <h4>Rigueur & Méthode</h4>
+                        <ul>
+                            <li>Application stricte des procédures de sûreté nucléaire</li>
+                            <li>Gestion documentaire et traçabilité complète</li>
+                            <li>Respect des délais et des normes qualité</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Travail en Équipe</h4>
+                        <ul>
+                            <li>Collaboration avec ingénieurs expérimentés</li>
+                            <li>Participation aux réunions de projet</li>
+                            <li>Communication technique inter-services</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Professionnalisme</h4>
+                        <ul>
+                            <li>Adaptation à un environnement industriel exigeant</li>
+                            <li>Gestion de la pression et des responsabilités</li>
+                            <li>Culture de la sécurité et de la qualité</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Section pour autres expériences (si applicable) -->
+        <!--
+        <div class="section-intro" style="margin-top: 5rem;">
+            <h2>Autres Expériences</h2>
+            <p>
+                Mes expériences complémentaires qui enrichissent mon profil professionnel
+            </p>
+        </div>
+        
+        <article class="experience-card">
+            [Ajoutez ici d'autres expériences : stages, jobs étudiants, bénévolat...]
+        </article>
+        -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-signature">Alessandro Briere</div>
+        <p class="footer-text">
+            © 2025 Alessandro BRIERE - Étudiant BUT GEII - IUT de Vélizy<br>
+            Alternant chez Edvance | Portfolio réalisé dans le cadre du semestre 3
+        </p>
+    </footer>
+</body>
+</html>
